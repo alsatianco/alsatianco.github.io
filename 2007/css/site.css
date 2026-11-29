@@ -198,12 +198,12 @@ main {
 }
 
 /* A box: white, rounded, with a coloured header strip set inside a thin white margin. */
-.group, #games, #experiments, .news, .page-home .closing, .project-head, .media, .screens, .facts, .prose > section, .more, .page-head, .prose--page, .year {
+.group, #games, #experiments, .page-home .closing, .project-head, .media, .screens, .facts, .prose > section, .more, .page-head, .prose--page, .year {
   background: #FFFFFF;
   border-radius: var(--radius);
   padding: 3px;
 }
-.group-title, .section-title, .screens-title, .facts h2, .prose > section > h2, .more .group-title, .year-title, .news-title, .page-head h1 {
+.group-title, .section-title, .screens-title, .facts h2, .prose > section > h2, .more .group-title, .year-title, .page-head h1 {
   margin: 0;
   padding: 4px 8px;
   border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
@@ -221,16 +221,14 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
-    "intro intro intro"
     "featured featured featured"
     "software software software"
     "games games experiments"
     "games games closing";
-  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   gap: 8px;
   align-items: start;
 }
-.intro-band { grid-area: intro; }
 .featured { grid-area: featured; background: #FFFFFF; border: 3px solid var(--dark); border-radius: var(--radius); padding: 12px; }
 .featured-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 20px; }
 .featured-image { display: block; }
@@ -253,68 +251,6 @@ main {
 .page-section--games main { grid-template-areas: "games games experiments"; }
 /* The section's own title is the page title: the pixel face, as on the other pages. */
 h1.section-title { padding: 6px 10px; font-family: var(--pixel); font-size: 1.625rem; line-height: 1.1; text-transform: none; }
-
-/* The promo: the headline over a picture, the lede in the navy bar under it, and the news box beside it. */
-.intro {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-areas: "promo promo news" "lede lede news";
-  grid-template-rows: auto 1fr;
-  gap: 0 8px;
-}
-.intro-title {
-  grid-area: promo;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  min-height: 236px;
-  margin: 0;
-  padding: 16px 18px 14px;
-  border: 3px solid var(--dark);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
-  /* The meadow picture fills the box. Its bottom edge (flowers and stones) stays in view and goes under the headline, so the animals above stay clear: the dog, the rabbit, the cat, and the ducks.
-     Two sizes: 1x is exactly the size the picture is shown at on a wide screen (593 by 334), 2x is for sharp screens and phones. */
-  background: #688C5E url("../img/promo-1x.webp") center bottom / cover no-repeat;
-  background-image: -webkit-image-set(url("../img/promo-1x.webp") 1x, url("../img/promo-2x.webp") 2x);
-  background-image: image-set(url("../img/promo-1x.webp") 1x, url("../img/promo-2x.webp") 2x);
-  font-family: var(--pixel);
-  /* At most 36px, so on a wide screen the headline stays below the animals in the picture. */
-  font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: #FFF3C2;
-  text-shadow:
-    2px 0 0 #2B1500, -2px 0 0 #2B1500, 0 2px 0 #2B1500, 0 -2px 0 #2B1500,
-    2px 2px 0 #2B1500, -2px -2px 0 #2B1500, 2px -2px 0 #2B1500, -2px 2px 0 #2B1500,
-    0 5px 0 rgb(0 0 0 / 0.45);
-}
-.intro-line { display: block; }
-.intro-line--second { color: #FFD84D; }
-.intro .lede {
-  grid-area: lede;
-  margin: 0;
-  padding: 8px 12px 10px;
-  border: 3px solid var(--dark);
-  border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
-  background: var(--navy);
-  color: #FFFFFF;
-  font-size: 0.8125rem;
-}
-
-/* The news box: navy, dated items, orange links. */
-.news { grid-area: news; display: flex; flex-direction: column; padding: 0; background: var(--navy); border: 3px solid var(--dark); }
-.news-title { --c: var(--dark); border-radius: 0; text-transform: uppercase; }
-.news-list { list-style: none; margin: 0; padding: 4px 10px 0; }
-.news-list li { padding: 6px 0; border-bottom: 1px dotted #4F8AB5; color: #FFFFFF; font-size: 0.75rem; line-height: 1.45; }
-.news-list li:last-child { border-bottom: 0; }
-.news-list time { font-weight: 700; }
-.news-list time::before { content: "[" / ""; }
-.news-list time::after { content: "]" / ""; }
-.news-list a { color: var(--on-navy-link); }
-.news-list a:hover { color: #FFFFFF; }
-.news-note { display: block; }
-.news-more { margin: auto 0 0; padding: 4px 8px 8px; text-align: right; }
-.news :focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 5px #000000; }
 
 /* Section headers are dark strips. On the home page, Software spans the three columns. */
 .home-section .section-head { margin: 0; }
@@ -396,7 +332,7 @@ a.tile:hover .tile-name { color: #000000; }
 /* ------------------------------------------------------------------ buttons: grey or blue, with the orange arrow square */
 
 .actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
-.button, .news-more a, .shelf-more a {
+.button, .shelf-more a {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 26px;
   padding: 3px 4px 3px 10px;
@@ -409,7 +345,7 @@ a.tile:hover .tile-name { color: #000000; }
   line-height: 1.2;
   text-decoration: none;
 }
-.button::after, .news-more a::after, .shelf-more a::after {
+.button::after, .shelf-more a::after {
   content: ""; flex: none;
   width: 18px; height: 18px;
   border-radius: 3px;
@@ -418,13 +354,13 @@ a.tile:hover .tile-name { color: #000000; }
 }
 .button:hover { background: linear-gradient(#FFFFFF, #F3F3F3 50%, #E3E3E3 50%, #D5D5D5); color: #000000; }
 /* The blue version, for the main action and on navy. */
-.button--primary, .news-more a, .shelf-more a {
+.button--primary, .shelf-more a {
   border-color: #0B4C72;
   background: linear-gradient(#277BB0, #1F79B0 50%, var(--button-blue) 50%, #0F6497);
   color: #FFFFFF;
   text-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
 }
-.button--primary:hover, .news-more a:hover, .shelf-more a:hover { background: linear-gradient(#3590C6, #2079B0 50%, #0E679C 50%, #0B5784); color: #FFFFFF; }
+.button--primary:hover, .shelf-more a:hover { background: linear-gradient(#3590C6, #2079B0 50%, #0E679C 50%, #0B5784); color: #FFFFFF; }
 .button--primary { min-height: 34px; padding: 5px 5px 5px 14px; font-size: 0.875rem; }
 .button--primary::after { width: 22px; height: 22px; background-size: 20px; }
 
@@ -697,11 +633,9 @@ html.viewer-open { overflow: hidden; }
 /* ------------------------------------------------------------------ smaller screens */
 
 @media (max-width: 860px) {
-  .page-home main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "featured" "software" "games" "experiments" "closing"; grid-template-rows: none; }
+  .page-home main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "featured" "software" "games" "experiments" "closing"; grid-template-rows: none; }
   .page-section main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "software"; }
   .page-section--games main { grid-template-areas: "games" "experiments"; }
-  .intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "promo" "lede" "news"; }
-  .news { margin-top: 8px; }
   #software > .wrap { grid-template-columns: minmax(0, 1fr); }
   .project { grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumbs" "head" "facts" "media" "screens" "prose"; grid-template-rows: none; }
   .facts { grid-row: auto; position: static; margin-bottom: 8px; }
@@ -720,7 +654,6 @@ html.viewer-open { overflow: hidden; }
   .site-nav a[aria-current="page"], .site-nav a.is-section { height: 30px; }
   .subnav { padding-inline: 8px; }
   main { padding: 6px; }
-  .intro-title { min-height: 190px; padding: 12px; }
   .project-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "name" "tagline" "actions"; }
   .project-icon { width: 64px; height: 64px; margin-bottom: 8px; }
   .tracks { grid-template-columns: minmax(0, 1fr); }
@@ -747,7 +680,7 @@ html.viewer-open { overflow: hidden; }
 @media (forced-colors: active) {
   /* The wordmark's gradient letters would be invisible here, so it uses the system text colour. */
   .brand-name { color: CanvasText; background: none; filter: none; }
-  .group-title, .section-title, .screens-title, .facts h2, .prose > section > h2, .year-title, .news-title, .page-head h1, .crumbs ol { border: 1px solid CanvasText; }
+  .group-title, .section-title, .screens-title, .facts h2, .prose > section > h2, .year-title, .page-head h1, .crumbs ol { border: 1px solid CanvasText; }
 }
 
 @media print {
